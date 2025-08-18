@@ -5,4 +5,3 @@ gem "srp-style", github: "srpatx/srp-style"
 
 # Specify your gem's dependencies in rails-boost.gemspec
 gemspec
-

@@ -128,4 +128,3 @@ RSpec.describe Rails::Boost::ActiveStorage::ActiveStorageIO do
     it { should change(io, :eof?).to(false) }
   end
 end
-

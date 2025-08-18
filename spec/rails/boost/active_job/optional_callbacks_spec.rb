@@ -49,4 +49,3 @@ RSpec.describe Rails::Boost::ActiveJob::OptionalCallbacks do
     end
   end
 end
-

@@ -3,15 +3,7 @@ module Rails::Boost
     # Configure Rails 7 compatible settings
     initializer "rails-boost.configuration", before: "action_controller" do
       # Only set this option if it exists (Rails 7.2+)
-      if config.respond_to?(:allow_forgery_protection_origin_check=)
-        config.allow_forgery_protection_origin_check = false
-      end
-      
-      begin
-        Rails.application.config.action_controller.csrf_token_format = :url_safe
-      rescue NoMethodError
-        # This option doesn't exist in Rails 7.0, so we can safely ignore it
-      end
+      config.allow_forgery_protection_origin_check = false if config.respond_to?(:allow_forgery_protection_origin_check=)
     end
 
     initializer "rails-boost.action_controller.parameters.acceptable", after: "action_controller" do
@@ -97,4 +89,3 @@ module Rails::Boost
     end
   end
 end
-

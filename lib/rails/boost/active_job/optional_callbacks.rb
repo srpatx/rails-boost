@@ -25,4 +25,3 @@ module Rails::Boost
     end
   end
 end
-

@@ -33,6 +33,7 @@ module Rails::Boost
         )
       end
 
+      # rubocop:disable Metrics/MethodLength
       def read(length = nil)
         if length.nil?
           # Read all remaining content
@@ -40,25 +41,25 @@ module Rails::Boost
           until eof?
             chunk = read(1024)
             break if chunk.nil?
+
             result << chunk
           end
           result
-        elsif length < 0
-          raise ArgumentError, "negative length #{length} given"
-        elsif length == 0
+        elsif length.negative?
+          raise ArgumentError.new("negative length #{length} given")
+        elsif length.zero?
           ""
         else
           unbuffered_read(length)
         end
       end
+      # rubocop:enable Metrics/MethodLength
 
       def eof?
         @eof
       end
 
-      def pos
-        @pos
-      end
+      attr_reader :pos
 
       def pos=(new_pos)
         @eof = false
@@ -70,14 +71,13 @@ module Rails::Boost
         @eof = false
       end
 
-      def each(&block)
-        return enum_for(:each) unless block_given?
-        
+      def each
+        return enum_for(:each) unless block
+
         while (chunk = read(1024))
-          yield chunk
+          yield(chunk)
         end
       end
     end
   end
 end
-

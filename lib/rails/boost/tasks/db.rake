@@ -8,4 +8,3 @@ end
 
 # Intentional no-op, because this feature is entirely unnecessary.
 Rake::Task["db:check_protected_environments"].clear
-

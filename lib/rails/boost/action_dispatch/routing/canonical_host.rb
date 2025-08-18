@@ -11,10 +11,9 @@ module Rails::Boost
         end
 
         def canonical_hostname
-          @canonical_hostname ||= ENV["CANONICAL_HOST"]
+          @canonical_hostname ||= ENV.fetch("CANONICAL_HOST", nil)
         end
       end
     end
   end
 end
-

@@ -68,4 +68,3 @@ RSpec.describe Rails::Boost::ActionController::ParamsWrapper do
     end
   end
 end
-

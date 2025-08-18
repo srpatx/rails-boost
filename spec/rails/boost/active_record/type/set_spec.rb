@@ -96,4 +96,3 @@ RSpec.describe Rails::Boost::ActiveRecord::Type::Set do
     end
   end
 end
-

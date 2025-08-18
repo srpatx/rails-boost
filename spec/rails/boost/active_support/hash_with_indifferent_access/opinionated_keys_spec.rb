@@ -41,4 +41,3 @@ RSpec.describe ActiveSupport::HashWithIndifferentAccess do
   end
 end
 # rubocop:enable RSpec/FilePath
-
