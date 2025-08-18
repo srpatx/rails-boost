@@ -2,8 +2,10 @@ module Rails::Boost
   class Railtie < Rails::Railtie
     # Configure Rails 7 compatible settings
     initializer "rails-boost.configuration", before: "action_controller" do
-      # Ensure URL-safe CSRF tokens for Rails 7 compatibility
-      Rails.application.config.action_controller.allow_forgery_protection_origin_check = false
+      # Only set this option if it exists (Rails 7.2+)
+      if config.respond_to?(:allow_forgery_protection_origin_check=)
+        config.allow_forgery_protection_origin_check = false
+      end
       
       # Set CSRF token format to URL-safe (Rails 7 default)
       if Rails.application.config.respond_to?(:action_controller)
