@@ -1,18 +1,18 @@
 require "active_storage"
-require "io/like"
 
 module Rails::Boost
   module ActiveStorage
-    class IO
-      include ::IO::Like
+    class ActiveStorageIO
+      include Enumerable
 
       def initialize(blob)
         @blob = blob
         @pos = 0
+        @eof = false
       end
 
       def unbuffered_read(length)
-        raise EOFError if @eof
+        return nil if @eof
 
         range = @pos...(@pos + length)
 
@@ -31,6 +31,51 @@ module Rails::Boost
           else raise ArgumentError
           end
         )
+      end
+
+      def read(length = nil)
+        if length.nil?
+          # Read all remaining content
+          result = ""
+          until eof?
+            chunk = read(1024)
+            break if chunk.nil?
+            result << chunk
+          end
+          result
+        elsif length < 0
+          raise ArgumentError, "negative length #{length} given"
+        elsif length == 0
+          ""
+        else
+          unbuffered_read(length)
+        end
+      end
+
+      def eof?
+        @eof
+      end
+
+      def pos
+        @pos
+      end
+
+      def pos=(new_pos)
+        @eof = false
+        @pos = new_pos
+      end
+
+      def rewind
+        @pos = 0
+        @eof = false
+      end
+
+      def each(&block)
+        return enum_for(:each) unless block_given?
+        
+        while (chunk = read(1024))
+          yield chunk
+        end
       end
     end
   end
