@@ -7,8 +7,8 @@ module Rails::Boost
         config.allow_forgery_protection_origin_check = false
       end
       
-      # Set CSRF token format to URL-safe (Rails 7 default)
-      if Rails.application.config.respond_to?(:action_controller)
+      # Set CSRF token format to URL-safe (Rails 7.2+ default)
+      if Rails.application.config.action_controller.respond_to?(:csrf_token_format=)
         Rails.application.config.action_controller.csrf_token_format = :url_safe
       end
     end
