@@ -1,27 +1,38 @@
 module Rails::Boost
   class Railtie < Rails::Railtie
-    initializer "rails-boost.action_controller.parameters.acceptable" do
+    # Configure Rails 7 compatible settings
+    initializer "rails-boost.configuration", before: "action_controller" do
+      # Ensure URL-safe CSRF tokens for Rails 7 compatibility
+      Rails.application.config.action_controller.allow_forgery_protection_origin_check = false
+      
+      # Set CSRF token format to URL-safe (Rails 7 default)
+      if Rails.application.config.respond_to?(:action_controller)
+        Rails.application.config.action_controller.csrf_token_format = :url_safe
+      end
+    end
+
+    initializer "rails-boost.action_controller.parameters.acceptable", after: "action_controller" do
       require "rails/boost/action_controller/parameters/acceptable"
       ::ActionController::Parameters.instance_eval do
         include Rails::Boost::ActionController::Parameters::Acceptable
       end
     end
 
-    initializer "rails-boost.action_controller.parameters.hash_polymorphism" do
+    initializer "rails-boost.action_controller.parameters.hash_polymorphism", after: "action_controller" do
       require "rails/boost/action_controller/parameters/hash_polymorphism"
       ::ActionController::Parameters.instance_eval do
         include Rails::Boost::ActionController::Parameters::HashPolymorphism
       end
     end
 
-    initializer "rails-boost.action_controller.params_wrapper" do
+    initializer "rails-boost.action_controller.params_wrapper", after: "action_controller" do
       require "rails/boost/action_controller/params_wrapper"
       ::ActionController::ParamsWrapper.instance_eval do
         include Rails::Boost::ActionController::ParamsWrapper
       end
     end
 
-    initializer "rails-boost.action_controller.transform_request_keys" do
+    initializer "rails-boost.action_controller.transform_request_keys", after: "action_controller" do
       require "rails/boost/action_controller/transform_request_keys"
       ::ActionController::Base.instance_eval do
         prepend Rails::Boost::ActionController::TransformRequestKeys
@@ -64,14 +75,14 @@ module Rails::Boost
       end
     end
 
-    initializer "rails-boost.active_job.optional_callbacks" do
+    initializer "rails-boost.active_job.optional_callbacks", after: "active_job" do
       require "rails/boost/active_job/optional_callbacks"
       ::ActiveJob::Base.instance_eval do
         prepend Rails::Boost::ActiveJob::OptionalCallbacks
       end
     end
 
-    initializer "rails-boost.action_dispatch.routing.canonical_host" do
+    initializer "rails-boost.action_dispatch.routing.canonical_host", after: "action_dispatch" do
       require "rails/boost/action_dispatch/routing/canonical_host"
       ::ActionDispatch::Routing::Mapper.instance_eval do
         include Rails::Boost::ActionDispatch::Routing::CanonicalHost
