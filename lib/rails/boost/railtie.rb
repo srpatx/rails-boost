@@ -7,9 +7,10 @@ module Rails::Boost
         config.allow_forgery_protection_origin_check = false
       end
       
-      puts "respond_to? csrf_token_format=: #{Rails.application.config.action_controller.respond_to?(:csrf_token_format=)}"
-      if Rails.application.config.action_controller.respond_to?(:csrf_token_format=)
+      begin
         Rails.application.config.action_controller.csrf_token_format = :url_safe
+      rescue NoMethodError
+        # This option doesn't exist in Rails 7.0, so we can safely ignore it
       end
     end
 
